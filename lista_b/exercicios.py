@@ -75,6 +75,25 @@ def selection_sort(lista):
     return resultado, comparacoes, trocas
 
 
+def insertion_sort(lista):
+    """Insira cada proximo valor na posicao certa do trecho ja ordenado.
+    Devolve uma copia; nao altera a entrada."""
+
+    resultado = lista.copy()
+
+    for i in range(1, len(resultado)):
+        valor = resultado[i]
+        j = i - 1
+
+        while j >= 0 and resultado[j] > valor:
+            resultado[j + 1] = resultado[j]
+            j -= 1
+
+        resultado[j + 1] = valor
+
+    return resultado
+
+
 def quicksort(lista):
     """(Desafio) Quicksort recursivo, separando menores, iguais e maiores
     que o pivo. Devolve uma copia."""
